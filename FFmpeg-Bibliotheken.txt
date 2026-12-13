@@ -1,0 +1,746 @@
+KI-Organizer – Bibliotheken im mitgelieferten FFmpeg und ihre Lizenzdateien
+
+Der mitgelieferte FFmpeg-Build (Build n9.1-7-gb19b76de55-20261130, Variante win64-lgpl-shared, Build-Skripte https://github.com/BtbN/FFmpeg-Builds/commit/c749f2e6531ef8ff4b83c5babe7af739d5243aa6) bindet weitere
+Bibliotheken ein. Diese Datei nennt sie mit Quelle, gepinntem Stand und Lizenz. Die Liste folgt aus den Build-Skripten: alle Pakete, die für diese
+Variante aktiviert und für den Endschritt des Builds erforderlich sind. Ob jedes Paket tatsächlich Code in die DLL-Dateien beisteuert (und
+nicht nur Header oder Hilfsprogramm ist), wurde nicht je Paket nachgewiesen; deshalb sind alle erfasst und die Pflichten unten für alle
+Copyleft-Bibliotheken zugrunde gelegt.
+Es sind 91 Einträge mit 118 unverändert übernommenen Lizenzdateien. Sie liegen im Unterordner ffmpeg-bibliotheken (je Bibliothek ein
+Ordner), unverändert aus dem Quellstand der Bibliothek (Größe und SHA-256 je Datei im Quellprojekt in packaging/ffmpeg_bibliotheken.json).
+Die Einordnung der Lizenzen folgt den mitgelieferten Lizenztexten. Das ist eine Information, keine Rechtsberatung.
+
+COPYLEFT-BIBLIOTHEKEN: 22 der 91 Einträge (19 mit LGPL, 3 mit MPL 2.0) stehen nach der gewählten Lizenz unter einem Copyleft:
+- libiconv: LGPL-2.1 (Copyleft)
+- fribidi: LGPL-2.1 (Copyleft)
+- gmp: wahlweise LGPL-3 oder GPL-2; gewählt: LGPL-3 (Copyleft)
+- libudfread: LGPL-2.1 (Copyleft)
+- chromaprint: LGPL-2.1 (Copyleft)
+- game-music-emu: LGPL-2.1 (Copyleft)
+- libaribb24: LGPL-3 (Copyleft)
+- libbluray: LGPL-2.1 (Copyleft)
+- publicsuffix-list: MPL-2.0 (Copyleft)
+- lame: LGPL-2.0 (Library GPL) (Copyleft)
+- libplacebo: LGPL-2.1 (Copyleft)
+- glib: LGPL-2.1 (Copyleft)
+- cairo: wahlweise LGPL-2.1 oder MPL-1.1; gewählt: LGPL-2.1 (Copyleft)
+- pango: LGPL-2.0 (Library GPL) (Copyleft)
+- librsvg: LGPL-2.1 (Copyleft)
+- libssh: LGPL-2.1 (Copyleft)
+- libzmq: MPL-2.0 (Copyleft)
+- openal-soft: LGPL-2.0 (Library GPL) (Copyleft)
+- soxr: LGPL-2.1 (Copyleft)
+- srt: MPL-2.0 (Copyleft)
+- twolame: LGPL-2.1 (Copyleft)
+- vapoursynth: LGPL-2.1 (Copyleft)
+
+Für diese Bibliotheken gilt:
+
+1. Lizenztexte. Jede Bibliothek hat ihre Lizenzdateien unverändert im Unterordner ffmpeg-bibliotheken (siehe unten). Der Text der GNU LGPL 3
+   für FFmpeg liegt als LICENSE-FFmpeg-LGPL-3.0.txt im Ordner licenses. Eine Kopie der GNU GPL 3 (verlangt von der LGPL 3, Abschnitt 4 b) liegt unverändert als
+   ffmpeg-bibliotheken/xz/COPYING.GPLv3; eine Kopie der GNU LGPL 2.1 als ffmpeg-bibliotheken/libiconv/COPYING.LIB.
+   KI-Organizer selbst startet ffmpeg.exe nur als eigenständiges Programm und ist nicht mit diesen Bibliotheken verbunden.
+
+2. Quellcode. Der Quellcode jeder dieser Bibliotheken ist öffentlich über das unten genannte Repository im gepinnten Stand erhältlich. Den
+   FFmpeg-Quellcode und die Build-Skripte nennt FFmpeg-Quellcode-Hinweis.txt (https://github.com/FFmpeg/FFmpeg/commit/b19b76de55; https://github.com/BtbN/FFmpeg-Builds/commit/c749f2e6531ef8ff4b83c5babe7af739d5243aa6).
+
+3. Schriftliches Angebot. Der Anbieter (Martin Derdula) liefert Ihnen auf Anfrage an socialmediaprint.merten@gmail.com für mindestens 3 Jahre ab
+   der Weitergabe dieser Version, höchstens gegen die Kosten der Zusendung, den vollständigen Quellcode und alles, was nötig ist, um die
+   ausgelieferten FFmpeg-Dateien mit geändertem Bibliothekscode neu zu bauen und zu ersetzen:
+   a) den Quellcode der oben genannten Copyleft-Bibliotheken im Stand dieses Builds (Repository und Stand je Bibliothek unten),
+   b) den FFmpeg-Quellcode im Stand dieses Builds (https://github.com/FFmpeg/FFmpeg/commit/b19b76de55),
+   c) die Build-Skripte im Stand https://github.com/BtbN/FFmpeg-Builds/commit/c749f2e6531ef8ff4b83c5babe7af739d5243aa6 mit allen Patches und Skripten, die der Build verwendet, und den Angaben für diese Variante
+      (win64, lgpl-shared, Zusatz 9.1),
+   d) die Konfigurationszeile des Builds (unverändert in LICENSE-FFmpeg-Build-Konfiguration.txt im Ordner licenses) und die Angaben zum Neubau,
+   e) ffmpeg.exe und die DLL-Dateien im ausgelieferten Stand (liegen im Ordner ffmpeg des Installationsordners; Prüfsummen in THIRD-PARTY-NOTICES.md).
+   Die Anfrage nennt die Programmversion (sichtbar in den Einstellungen des Programms).
+
+4. Austausch der FFmpeg-Bibliotheken und Neuverbinden. Die FFmpeg-Bibliotheken liegen als eigene DLL-Dateien im Ordner ffmpeg neben der Programmdatei und sind nicht in
+   ffmpeg.exe eingebaut; ffmpeg.exe lädt sie zur Laufzeit aus diesem Ordner (Shared-Library-Mechanismus). Die Copyleft-Bibliotheken sind nicht einzeln
+   austauschbar, sondern in diese DLL-Dateien gebaut (oder werden nur beim Bau verwendet). Wer sie ändern möchte, geht so vor (Neubau und Austausch):
+   Er holt sich den Quellcode nach Punkt 2 oder 3 (FFmpeg-Quellcode, Bibliotheken, Build-Skripte), baut FFmpeg mit den Build-Skripten für die Variante win64,
+   lgpl-shared und dem Zusatz 9.1 mit seinem geänderten Bibliothekscode neu und ersetzt die DLL-Dateien (und, falls nötig, ffmpeg.exe) im Ordner ffmpeg durch
+   die neu gebauten, mit denselben Dateinamen und derselben Hauptversion. Es gibt keine Signatur- oder Prüfsummenprüfung der FFmpeg-Dateien beim Programmstart;
+   das Programm verwendet danach die ersetzten Dateien. Die Installation gilt für den aktuellen Benutzer ohne Administratorrechte; der Ordner ist für
+   diesen Benutzer beschreibbar.
+
+mingw-std-threads
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/meganz/mingw-std-threads.git
+  Stand: c931bac289dd431f1dd30fc4a5d1a7be36668073
+  Lizenzdatei: ffmpeg-bibliotheken/mingw-std-threads/LICENSE
+
+mingw-w64
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://git.code.sf.net/p/mingw-w64/mingw-w64.git
+  Stand: 41eb042358a52011b35350392130dcdc94a8ead8
+  Herkunft der Dateien: GitHub-Spiegel mingw-w64/mingw-w64 (Datei am selben Commit-Hash wie im Build-Skript)
+  Lizenzdatei: ffmpeg-bibliotheken/mingw-w64/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt
+  Lizenzdatei: ffmpeg-bibliotheken/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt
+  Lizenzdatei: ffmpeg-bibliotheken/mingw-w64/DISCLAIMER.PD
+
+libiconv
+  Lizenz: LGPL-2.1 (Copyleft)
+  Hinweis: Die Bibliothek steht unter der LGPL 2.1 (COPYING.LIB); die Datei COPYING (GPL 3) gilt für die Hilfsprogramme, nicht für die Bibliothek.
+  Einbindung: direkt (--enable-iconv)
+  Quelle: https://git.savannah.gnu.org/git/libiconv.git
+  Stand: baaba39736e3b498e1597bf0e5e899b1f753fb01
+  Herkunft der Dateien: Spiegel skia.googlesource.com/third_party/libiconv (Datei am selben Commit-Hash wie im Build-Skript; die Savannah-Seiten waren nicht erreichbar)
+  Lizenzdatei: ffmpeg-bibliotheken/libiconv/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/libiconv/COPYING.LIB
+
+zlib
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-zlib)
+  Quelle: https://github.com/madler/zlib.git
+  Stand: 99623ef7097352da7993ba614161fd6a311e046e
+  Lizenzdatei: ffmpeg-bibliotheken/zlib/LICENSE
+
+fribidi
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-libfribidi)
+  Quelle: https://github.com/fribidi/fribidi.git
+  Stand: 15393e4937aa95bcf865d92143735746aeb654fa
+  Lizenzdatei: ffmpeg-bibliotheken/fribidi/COPYING
+
+gmp
+  Lizenz: wahlweise LGPL-3 oder GPL-2; gewählt: LGPL-3 (Copyleft)
+  Hinweis: Wahlweise LGPL 3 oder GPL 2; für diesen LGPL-3-Build wird die LGPL 3 gewählt.
+  Einbindung: direkt (--enable-gmp)
+  Quelle: https://github.com/BtbN/gmplib.git
+  Stand: f9095918ead819c0a2340232891b5acac24b8085
+  Lizenzdatei: ffmpeg-bibliotheken/gmp/COPYING.LESSERv3
+  Lizenzdatei: ffmpeg-bibliotheken/gmp/COPYINGv2
+  Lizenzdatei: ffmpeg-bibliotheken/gmp/COPYINGv3
+
+libogg
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/xiph/ogg.git
+  Stand: 06a5e0262cdc28aa4ae6797627a783b5010440f0
+  Lizenzdatei: ffmpeg-bibliotheken/libogg/COPYING
+
+libpng
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/glennrp/libpng.git
+  Stand: 5408ee7a2e56555cc4b0acc4051ae241fee38cf3
+  Lizenzdatei: ffmpeg-bibliotheken/libpng/LICENSE.md
+
+libxml2
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libxml2)
+  Quelle: https://github.com/GNOME/libxml2.git
+  Stand: 21c8223ac091b81d5914c52eb20b1b063e29cb92
+  Lizenzdatei: ffmpeg-bibliotheken/libxml2/Copyright
+
+openssl
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/openssl/openssl.git
+  Stand: openssl-3.6.5
+  Lizenzdatei: ffmpeg-bibliotheken/openssl/LICENSE.txt
+
+xz
+  Lizenz: permissiv, kein Copyleft
+  Hinweis: liblzma steht unter 0BSD. Die mitgelieferten GPL- und LGPL-Dateien gehören laut COPYING zu Skripten, zu getopt_long der Kommandozeilenprogramme und zum Build-System, nicht zur Bibliothek liblzma; die Datei COPYING.0BSD gehört dem Quellstand an, wurde aber nicht mitgeladen.
+  Einbindung: direkt (--enable-lzma)
+  Quelle: https://github.com/tukaani-project/xz.git
+  Stand: f54febc540607b3bdee0a0e6793355df2a7e9f61
+  Lizenzdatei: ffmpeg-bibliotheken/xz/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/xz/COPYING.GPLv2
+  Lizenzdatei: ffmpeg-bibliotheken/xz/COPYING.GPLv3
+  Lizenzdatei: ffmpeg-bibliotheken/xz/COPYING.LGPLv2.1
+
+brotli
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/google/brotli.git
+  Stand: 3dce8720b74194027c7b4cf42dee5bd159786df5
+  Lizenzdatei: ffmpeg-bibliotheken/brotli/LICENSE
+
+freetype
+  Lizenz: wahlweise FTL oder GPL-2; gewählt: FTL, kein Copyleft
+  Hinweis: Wahlweise FreeType-Lizenz (FTL) oder GPL 2; gewählt wird die FTL (docs/FTL.TXT).
+  Einbindung: direkt (--enable-libfreetype)
+  Quelle: https://gitlab.freedesktop.org/freetype/freetype.git
+  Stand: dbb00e529e69a2be629a9ef98498e4f9b188aab1
+  Lizenzdatei: ffmpeg-bibliotheken/freetype/LICENSE.TXT
+  Lizenzdatei: ffmpeg-bibliotheken/freetype/docs/FTL.TXT
+  Lizenzdatei: ffmpeg-bibliotheken/freetype/docs/GPLv2.TXT
+
+fontconfig
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-fontconfig)
+  Quelle: https://gitlab.freedesktop.org/fontconfig/fontconfig.git
+  Stand: bb21be622280981392c0335fc22202fbba46d247
+  Lizenzdatei: ffmpeg-bibliotheken/fontconfig/COPYING
+
+harfbuzz
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libharfbuzz)
+  Quelle: https://github.com/harfbuzz/harfbuzz.git
+  Stand: 8f1a4e0634a35182e5dd04401edcf57acf5eb12e
+  Lizenzdatei: ffmpeg-bibliotheken/harfbuzz/COPYING
+
+lcms2
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-lcms2)
+  Quelle: https://github.com/mm2/Little-CMS.git
+  Stand: ed288c301bd85eaabcb9e1ae0f73540c5f129e1e
+  Lizenzdatei: ffmpeg-bibliotheken/lcms2/LICENSE
+
+libffi
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/libffi/libffi.git
+  Stand: de7afe7aa9e8ab7ac36429428a7222caae1e7988
+  Lizenzdatei: ffmpeg-bibliotheken/libffi/LICENSE
+
+libsamplerate
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/libsndfile/libsamplerate.git
+  Stand: 0844c208f683527c08ea8a80acc13b398aa9c8bf
+  Lizenzdatei: ffmpeg-bibliotheken/libsamplerate/COPYING
+
+libudfread
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://code.videolan.org/videolan/libudfread.git
+  Stand: b0bc6957e7e07d5f35391f210596d9eb71cffdd9
+  Lizenzdatei: ffmpeg-bibliotheken/libudfread/COPYING
+
+libunibreak
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/adah1972/libunibreak.git
+  Stand: ff24f284a567a006c183b3507b6c650d6ec68b94
+  Lizenzdatei: ffmpeg-bibliotheken/libunibreak/LICENCE
+
+libvorbis
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libvorbis)
+  Quelle: https://github.com/xiph/vorbis.git
+  Stand: 1b75110b5a2754ba1931d82dd83cb822b266a21d
+  Lizenzdatei: ffmpeg-bibliotheken/libvorbis/COPYING
+
+opencl-headers
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-opencl)
+  Quelle: https://github.com/KhronosGroup/OpenCL-Headers.git
+  Stand: 82f60316cc142e7b21dc1d8983b26de18858fbd9
+  Lizenzdatei: ffmpeg-bibliotheken/opencl-headers/LICENSE
+
+opencl-icd-loader
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/KhronosGroup/OpenCL-ICD-Loader.git
+  Stand: d0be526adb156de7f701024acc811182c984d4c5
+  Lizenzdatei: ffmpeg-bibliotheken/opencl-icd-loader/LICENSE
+
+pcre2
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/PCRE2Project/pcre2.git
+  Stand: 49d26bca00694ae940adde6d8bd056d8bfc168fa
+  Lizenzdatei: ffmpeg-bibliotheken/pcre2/LICENCE.md
+
+pixman
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://gitlab.freedesktop.org/pixman/pixman.git
+  Stand: b88b92e512a33a222e08352e87ff90a57d33c7b5
+  Lizenzdatei: ffmpeg-bibliotheken/pixman/COPYING
+
+vmaf
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libvmaf)
+  Quelle: https://github.com/Netflix/vmaf.git
+  Stand: cf677baaa039723876fff8c2677164f25102e684
+  Lizenzdatei: ffmpeg-bibliotheken/vmaf/LICENSE
+
+xxhash
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/Cyan4973/xxHash.git
+  Stand: 2ec67caeb18ec15ae60c0853174331089acddfc0
+  Lizenzdatei: ffmpeg-bibliotheken/xxhash/LICENSE
+
+zstd
+  Lizenz: wahlweise BSD oder GPL-2; gewählt: BSD, kein Copyleft
+  Hinweis: Wahlweise BSD-Lizenz oder GPL 2; gewählt wird die BSD-Lizenz (Datei LICENSE).
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/facebook/zstd.git
+  Stand: de6359d7ea2949afa1407ed2fc2423777ebf1e23
+  Lizenzdatei: ffmpeg-bibliotheken/zstd/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/zstd/LICENSE
+
+vulkan-headers
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-vulkan)
+  Quelle: https://github.com/KhronosGroup/Vulkan-Headers.git
+  Stand: v1.4.368
+  Lizenzdatei: ffmpeg-bibliotheken/vulkan-headers/LICENSE.md
+  Lizenzdatei: ffmpeg-bibliotheken/vulkan-headers/LICENSES/Apache-2.0.txt
+  Lizenzdatei: ffmpeg-bibliotheken/vulkan-headers/LICENSES/MIT.txt
+
+vulkan-shim-loader
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/BtbN/Vulkan-Shim-Loader.git
+  Stand: 65b3936528cd92eb4ea3de485d03f858a3850484
+  Lizenzdatei: ffmpeg-bibliotheken/vulkan-shim-loader/LICENSE
+
+shaderc
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/google/shaderc.git
+  Stand: 05814952134d09f8b54ae925afe578fc341cf6c1
+  Lizenzdatei: ffmpeg-bibliotheken/shaderc/LICENSE
+
+spirv-cross
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/KhronosGroup/SPIRV-Cross.git
+  Stand: 57e4efcc84112abcd426dc5ec248b5339bee04f2
+  Lizenzdatei: ffmpeg-bibliotheken/spirv-cross/LICENSE
+
+spirv-headers
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/KhronosGroup/SPIRV-Headers.git
+  Stand: 5c6004e758e0c80185ef2cee93ae5c10fa342a5b
+  Lizenzdatei: ffmpeg-bibliotheken/spirv-headers/LICENSE
+
+amf
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-amf)
+  Quelle: https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git
+  Stand: 57ee0cfb0e1a08d9041f77435653794c1b012be0
+  Lizenzdatei: ffmpeg-bibliotheken/amf/LICENSE.txt
+
+aom
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libaom)
+  Quelle: https://aomedia.googlesource.com/aom
+  Stand: aac27b8f291ed449fac576bcce0ad0ca189be851
+  Lizenzdatei: ffmpeg-bibliotheken/aom/LICENSE
+  Lizenzdatei: ffmpeg-bibliotheken/aom/PATENTS
+
+chromaprint
+  Lizenz: LGPL-2.1 (Copyleft)
+  Hinweis: Laut LICENSE.md steht der eigene Code unter MIT, das Gesamtwerk wegen enthaltener FFmpeg-Teile unter der LGPL 2.1.
+  Einbindung: direkt (--enable-chromaprint)
+  Quelle: https://github.com/acoustid/chromaprint.git
+  Stand: 3b38c100022bdfb49be7797c4828a476f1621d55
+  Lizenzdatei: ffmpeg-bibliotheken/chromaprint/LICENSE.md
+
+dav1d
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libdav1d)
+  Quelle: https://code.videolan.org/videolan/dav1d.git
+  Stand: 6c7bee685677fd997a431302be4fea8ea4017606
+  Lizenzdatei: ffmpeg-bibliotheken/dav1d/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/dav1d/doc/PATENTS
+
+nv-codec-headers
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-ffnvcodec)
+  Quelle: https://github.com/FFmpeg/nv-codec-headers.git
+  Stand: f2053071ea93137255b6dcf42e9b4c9e0965a44e
+  Lizenzdatei: ffmpeg-bibliotheken/nv-codec-headers/include/ffnvcodec/dynlink_loader.h
+
+game-music-emu
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-libgme)
+  Quelle: https://github.com/libgme/game-music-emu.git
+  Stand: 8238afd9503a59ffcec0e2685584d5ce819ad7c6
+  Lizenzdatei: ffmpeg-bibliotheken/game-music-emu/license.txt
+
+kvazaar
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libkvazaar)
+  Quelle: https://github.com/ultravideo/kvazaar.git
+  Stand: ec7562da7f5971f9fa3f984db358371e74bf3c7d
+  Lizenzdatei: ffmpeg-bibliotheken/kvazaar/LICENSE
+
+lcevcdec
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-liblcevc-dec)
+  Quelle: https://github.com/v-novaltd/LCEVCdec.git
+  Stand: e295d8438ba554bc541fb269baa9cbd567b626a8
+  Lizenzdatei: ffmpeg-bibliotheken/lcevcdec/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/lcevcdec/LICENSE.md
+
+libaribb24
+  Lizenz: LGPL-3 (Copyleft)
+  Einbindung: direkt (--enable-libaribb24)
+  Quelle: https://github.com/nkoriyama/aribb24.git
+  Stand: 5e9be272f96e00f15a2f3c5f8ba7e124862aec38
+  Lizenzdatei: ffmpeg-bibliotheken/libaribb24/COPYING
+
+libaribcaption
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libaribcaption)
+  Quelle: https://github.com/xqq/libaribcaption.git
+  Stand: d59c9d6403645dd7e8098b02b887a6723b15259b
+  Lizenzdatei: ffmpeg-bibliotheken/libaribcaption/LICENSE
+
+libass
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libass)
+  Quelle: https://github.com/libass/libass.git
+  Stand: 21b5a54fceff49c126c201d4b51c6445287a5072
+  Lizenzdatei: ffmpeg-bibliotheken/libass/COPYING
+
+libbluray
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-libbluray)
+  Quelle: https://code.videolan.org/videolan/libbluray.git
+  Stand: 4613535451af402c6d72665e8cd88be1b29c9158
+  Lizenzdatei: ffmpeg-bibliotheken/libbluray/COPYING
+
+libpsl
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/rockdaboot/libpsl.git
+  Stand: 88331dae18f1824ab033f7e77880cf65814fc21a
+  Lizenzdatei: ffmpeg-bibliotheken/libpsl/LICENSE
+
+publicsuffix-list
+  Lizenz: MPL-2.0 (Copyleft)
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/publicsuffix/list.git
+  Stand: ee4f2faaca9387a7cf3d433e68484b82c9542543
+  Lizenzdatei: ffmpeg-bibliotheken/publicsuffix-list/LICENSE
+
+nghttp2
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/nghttp2/nghttp2.git
+  Stand: c785bf23f9d77966085ae1b32717f3e8c8d12090
+  Lizenzdatei: ffmpeg-bibliotheken/nghttp2/COPYING
+
+nghttp3
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/ngtcp2/nghttp3.git
+  Stand: e06a63ac6a0267149b480cd7fe04c8ea9a366d9e
+  Lizenzdatei: ffmpeg-bibliotheken/nghttp3/COPYING
+
+ngtcp2
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/ngtcp2/ngtcp2.git
+  Stand: 9595a0dda7990b95cc2ff728d2524d7db0a8b7f3
+  Lizenzdatei: ffmpeg-bibliotheken/ngtcp2/COPYING
+
+curl
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libcurl)
+  Quelle: https://github.com/curl/curl.git
+  Stand: d999cc6c6bb1f73ca60593355e522f97240317ad
+  Lizenzdatei: ffmpeg-bibliotheken/curl/COPYING
+
+libjxl
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libjxl)
+  Quelle: https://github.com/libjxl/libjxl.git
+  Stand: a14f4e0ff32c07cbd19eae144c850e8bbfee2261
+  Lizenzdatei: ffmpeg-bibliotheken/libjxl/LICENSE
+  Lizenzdatei: ffmpeg-bibliotheken/libjxl/PATENTS
+
+lame
+  Lizenz: LGPL-2.0 (Library GPL) (Copyleft)
+  Hinweis: Lizenztext: GNU Library General Public License, Version 2 (Vorgänger der LGPL 2.1).
+  Einbindung: direkt (--enable-libmp3lame)
+  Quelle: https://svn.code.sf.net/p/lame/svn/trunk/lame
+  Stand: svn:7153
+  Lizenzdatei: ffmpeg-bibliotheken/lame/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/lame/LICENSE
+
+opus
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libopus)
+  Quelle: https://github.com/xiph/opus.git
+  Stand: f1afc4222aff7c5456d27581ec618ae64158fbe1
+  Lizenzdatei: ffmpeg-bibliotheken/opus/COPYING
+
+libplacebo
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-libplacebo)
+  Quelle: https://code.videolan.org/videolan/libplacebo.git
+  Stand: e608e5b799b6515af2689fddbbed66ffae7b724c
+  Lizenzdatei: ffmpeg-bibliotheken/libplacebo/LICENSE
+
+mbedtls
+  Lizenz: wahlweise Apache-2.0 oder GPL-2.0-or-later; gewählt: Apache-2.0, kein Copyleft
+  Hinweis: Wahlweise Apache 2.0 oder GPL 2.0 oder später; gewählt wird Apache 2.0.
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/ARMmbed/mbedtls.git
+  Stand: v4.3.0
+  Lizenzdatei: ffmpeg-bibliotheken/mbedtls/LICENSE
+
+librist
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-librist)
+  Quelle: https://code.videolan.org/rist/librist.git
+  Stand: a911bee8904d88beb1ccd3349ff9a3de1cadc1a6
+  Lizenzdatei: ffmpeg-bibliotheken/librist/COPYING
+
+glib
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/GNOME/glib.git
+  Stand: 5cf924587ed152260d85c6ca8733546bcad5ee42
+  Lizenzdatei: ffmpeg-bibliotheken/glib/LICENSES/LGPL-2.1-or-later.txt
+
+cairo
+  Lizenz: wahlweise LGPL-2.1 oder MPL-1.1; gewählt: LGPL-2.1 (Copyleft)
+  Hinweis: Wahlweise LGPL 2.1 oder MPL 1.1; gewählt wird die LGPL 2.1.
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://gitlab.freedesktop.org/cairo/cairo.git
+  Stand: 07adef44b00a9765e9bdb92c4e6f3772debc83c2
+  Lizenzdatei: ffmpeg-bibliotheken/cairo/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/cairo/COPYING-LGPL-2.1
+  Lizenzdatei: ffmpeg-bibliotheken/cairo/COPYING-MPL-1.1
+
+pango
+  Lizenz: LGPL-2.0 (Library GPL) (Copyleft)
+  Hinweis: Lizenztext: GNU Library General Public License, Version 2 (Vorgänger der LGPL 2.1).
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/GNOME/pango.git
+  Stand: 6bd640fdbdfe4d751cc17e0fff25caa6a372d303
+  Lizenzdatei: ffmpeg-bibliotheken/pango/COPYING
+
+librsvg
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-librsvg)
+  Quelle: https://github.com/GNOME/librsvg.git
+  Stand: a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e
+  Lizenzdatei: ffmpeg-bibliotheken/librsvg/COPYING.LIB
+
+libssh
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-libssh)
+  Quelle: https://gitlab.com/libssh/libssh-mirror.git
+  Stand: 5138d46fd3b844d525b05938bf55a6d0d924c8d2
+  Lizenzdatei: ffmpeg-bibliotheken/libssh/COPYING
+
+libtheora
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libtheora)
+  Quelle: https://github.com/xiph/theora.git
+  Stand: 28fd5ec77f0ad0e07a371cef1047828116f6bd8a
+  Lizenzdatei: ffmpeg-bibliotheken/libtheora/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/libtheora/LICENSE
+
+libvpx
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libvpx)
+  Quelle: https://chromium.googlesource.com/webm/libvpx
+  Stand: 7e000a41a7727d5b9477dbbe5727431560d6a16c
+  Lizenzdatei: ffmpeg-bibliotheken/libvpx/LICENSE
+  Lizenzdatei: ffmpeg-bibliotheken/libvpx/PATENTS
+
+libwebp
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libwebp)
+  Quelle: https://chromium.googlesource.com/webm/libwebp
+  Stand: 67b8354c37d21f36d6d5cdd027ca0bcf94d3243d
+  Lizenzdatei: ffmpeg-bibliotheken/libwebp/COPYING
+  Lizenzdatei: ffmpeg-bibliotheken/libwebp/PATENTS
+
+libzmq
+  Lizenz: MPL-2.0 (Copyleft)
+  Einbindung: direkt (--enable-libzmq)
+  Quelle: https://github.com/zeromq/libzmq.git
+  Stand: 46493370217ac135246617fa2f6ac819d8b61bfc
+  Lizenzdatei: ffmpeg-bibliotheken/libzmq/LICENSE
+
+lv2
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-lv2)
+  Quelle: https://github.com/lv2/lv2.git
+  Stand: 3c57dae600a5ad8d05acd53ee3490f7d91cb7be6
+  Lizenzdatei: ffmpeg-bibliotheken/lv2/COPYING
+
+serd
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/drobilla/serd.git
+  Stand: b621b0bc790d1e8102d3138ead16b974ddda8432
+  Lizenzdatei: ffmpeg-bibliotheken/serd/COPYING
+
+zix
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/drobilla/zix.git
+  Stand: 17d632393f5addb6fa24dda2927b96515407cca7
+  Lizenzdatei: ffmpeg-bibliotheken/zix/COPYING
+
+sord
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/drobilla/sord.git
+  Stand: 4b5232bb91e7f2f1b84df384494d073fabbcd312
+  Lizenzdatei: ffmpeg-bibliotheken/sord/COPYING
+
+sratom
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/lv2/sratom.git
+  Stand: 9e8ee84eed502e6030ce8bb49694fd28542b08fc
+  Lizenzdatei: ffmpeg-bibliotheken/sratom/COPYING
+
+lilv
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: als Abhängigkeit des Builds
+  Quelle: https://github.com/lv2/lilv.git
+  Stand: 4b8f30055fa5cb4134a2eb45fc1555bc04289314
+  Lizenzdatei: ffmpeg-bibliotheken/lilv/COPYING
+
+libvpl
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libvpl)
+  Quelle: https://github.com/intel/libvpl.git
+  Stand: 412c5cffe3022d5ebb8a955c3b30afe7bd2e3929
+  Lizenzdatei: ffmpeg-bibliotheken/libvpl/LICENSE
+
+openal-soft
+  Lizenz: LGPL-2.0 (Library GPL) (Copyleft)
+  Hinweis: Lizenztext: GNU Library General Public License, Version 2 (Vorgänger der LGPL 2.1).
+  Einbindung: direkt (--enable-openal)
+  Quelle: https://github.com/kcat/openal-soft.git
+  Stand: 0609c8df5848040a13d67d790ac65ed95fad265f
+  Lizenzdatei: ffmpeg-bibliotheken/openal-soft/COPYING
+
+openapv
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-liboapv)
+  Quelle: https://github.com/AcademySoftwareFoundation/openapv.git
+  Stand: 3f0291391dbb1fbc27229b2543aad4ce778b0d72
+  Lizenzdatei: ffmpeg-bibliotheken/openapv/LICENSE
+
+opencore-amr
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libopencore-amrnb, --enable-libopencore-amrwb)
+  Quelle: https://git.code.sf.net/p/opencore-amr/code
+  Stand: 7dba8c32238418ce0b316a852b2224df586ca896
+  Lizenzdatei: ffmpeg-bibliotheken/opencore-amr/LICENSE
+
+openh264
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libopenh264)
+  Quelle: https://github.com/cisco/openh264.git
+  Stand: 1bca62311e447fd9c39fc93de2c4b96cd5ce971c
+  Lizenzdatei: ffmpeg-bibliotheken/openh264/LICENSE
+
+openjpeg
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libopenjpeg)
+  Quelle: https://github.com/uclouvain/openjpeg.git
+  Stand: 8314119b067c0fc77834731168daaebd379fdb12
+  Lizenzdatei: ffmpeg-bibliotheken/openjpeg/LICENSE
+
+libopenmpt
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libopenmpt)
+  Quelle: https://github.com/OpenMPT/openmpt.git
+  Stand: ad7ba02b3fd1212e65cca02c41476af4368491ce
+  Lizenzdatei: ffmpeg-bibliotheken/libopenmpt/LICENSE
+
+rav1e
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-librav1e)
+  Quelle: https://github.com/xiph/rav1e.git
+  Stand: 31435de9d76fddd38f6dcc31d4014574cebb2092
+  Lizenzdatei: ffmpeg-bibliotheken/rav1e/LICENSE
+  Lizenzdatei: ffmpeg-bibliotheken/rav1e/PATENTS
+
+sdl2
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-sdl2)
+  Quelle: https://github.com/libsdl-org/SDL.git
+  Stand: fe30456e94e89ef2cab50172121bffb7f7f50830
+  Lizenzdatei: ffmpeg-bibliotheken/sdl2/LICENSE.txt
+
+snappy
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libsnappy)
+  Quelle: https://github.com/google/snappy.git
+  Stand: 946606459314e55d029c85f9a8c46f8809467f0f
+  Lizenzdatei: ffmpeg-bibliotheken/snappy/COPYING
+
+soxr
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-libsoxr)
+  Quelle: https://git.code.sf.net/p/soxr/code
+  Stand: 945b592b70470e29f917f4de89b4281fbbd540c0
+  Lizenzdatei: ffmpeg-bibliotheken/soxr/COPYING.LGPL
+  Lizenzdatei: ffmpeg-bibliotheken/soxr/LICENCE
+
+srt
+  Lizenz: MPL-2.0 (Copyleft)
+  Einbindung: direkt (--enable-libsrt)
+  Quelle: https://github.com/Haivision/srt.git
+  Stand: 23af65f7dafb0f65b80312b859f80aeece557924
+  Lizenzdatei: ffmpeg-bibliotheken/srt/LICENSE
+
+svt-av1
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libsvtav1)
+  Quelle: https://github.com/AOMediaCodec/SVT-AV1.git
+  Stand: 5fdf6b2f373bd96256bb6b45f892077b1b4431d9
+  Lizenzdatei: ffmpeg-bibliotheken/svt-av1/LICENSE.md
+  Lizenzdatei: ffmpeg-bibliotheken/svt-av1/PATENTS.md
+
+twolame
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-libtwolame)
+  Quelle: https://github.com/njh/twolame.git
+  Stand: 6fced852d4d5cfad58cf9dbe3ea619b08e87d398
+  Lizenzdatei: ffmpeg-bibliotheken/twolame/COPYING
+
+uavs3d
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libuavs3d)
+  Quelle: https://github.com/uavs3/uavs3d.git
+  Stand: 0e20d2c291853f196c68922a264bcd8471d75b68
+  Lizenzdatei: ffmpeg-bibliotheken/uavs3d/COPYING
+
+libva
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-vaapi)
+  Quelle: https://github.com/intel/libva.git
+  Stand: f052e984e0c8bf10784198cc311b23c567b1367f
+  Lizenzdatei: ffmpeg-bibliotheken/libva/COPYING
+
+vapoursynth
+  Lizenz: LGPL-2.1 (Copyleft)
+  Einbindung: direkt (--enable-vapoursynth)
+  Quelle: https://github.com/vapoursynth/vapoursynth.git
+  Stand: R82
+  Lizenzdatei: ffmpeg-bibliotheken/vapoursynth/COPYING.LESSER
+
+vvenc
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libvvenc)
+  Quelle: https://github.com/fraunhoferhhi/vvenc.git
+  Stand: 7804c92e133983e5d81c88d0ae642201d73ee457
+  Lizenzdatei: ffmpeg-bibliotheken/vvenc/LICENSE.txt
+
+zimg
+  Lizenz: permissiv, kein Copyleft
+  Einbindung: direkt (--enable-libzimg)
+  Quelle: https://github.com/sekrit-twc/zimg.git
+  Stand: 67e0603271c080e22c8429856dd4a8a56587e61e
+  Lizenzdatei: ffmpeg-bibliotheken/zimg/COPYING
+
+Nicht übernommene Dateien (kein Lizenztext):
+- nv-codec-headers/README: enthält keinen Lizenztext
+- libpsl/COPYING: Datei ist im Repository ein Verweis (Symlink) auf LICENSE; der Text liegt in LICENSE
+- glib/COPYING: Datei ist im Repository ein Verweis (Symlink) und enthält nur den Pfad LICENSES/LGPL-2.1-or-later.txt; der Text liegt in dieser Datei
