@@ -73,6 +73,16 @@ Lizenztexte, Quellen und Versionsstände liegen im Installationsordner (Unterord
 
 Die Einordnung der Lizenzen ist eine Information, keine Rechtsberatung.
 
+## Drittanbieter-Komponenten und Microsoft Visual C++ Runtime
+
+Der KI-Organizer enthält Drittanbieter-Komponenten, die für den Betrieb des Programms benötigt werden.
+
+Dazu gehört die Datei `VCRUNTIME140.dll` von Microsoft Corporation. Sie ist Bestandteil der Microsoft Visual C++ Runtime und wird zusammen mit dem KI-Organizer ausschließlich als benötigte Laufzeitkomponente ausgeliefert. Für diese Microsoft-Komponente gelten die einschlägigen Microsoft Software License Terms und die Bestimmungen für „Distributable Code“. Vorhandene Urheberrechts-, Marken- und sonstige Schutzvermerke dürfen nicht entfernt oder verändert werden. Die Verwendung von Microsoft-Marken darf nicht den Eindruck erwecken, dass der KI-Organizer von Microsoft stammt, von Microsoft unterstützt oder von Microsoft empfohlen wird.
+
+Der KI-Organizer enthält außerdem `libtommath.dll`. Die ausgelieferte Datei stammt aus der verwendeten offiziellen CPython-3.14-Windows-Installation und wird von Tcl/Tk für Mehrpräzisionsarithmetik verwendet (SHA-256 `2d760fefb452665b6af8c8d9d29f3a8378f10fc0847cdd9938ea0cb5edf1d573`). Die Versionsnummer ist in der Datei nicht hinterlegt. LibTomMath steht im verwendeten Tcl-Quellstand (Tcl 9.0.4) unter der LibTom License (SPDX: Unlicense).
+
+Weitere Angaben zu den verwendeten Drittanbieter-Komponenten und ihren Lizenzen stehen in den mitgelieferten Lizenz- und Drittanbieter-Hinweisen.
+
 ## Hinweis
 
 Das Programm wird ohne Gewährleistung bereitgestellt. Die Nutzung der KI-Anbieter erfolgt auf eigene Verantwortung und nach deren Bedingungen.
